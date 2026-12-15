@@ -1,14 +1,13 @@
 # Mote
 
-**Mote compiles Three.js scenes into a C player for microcontrollers.** Write a
-scene with `three` on the host. The compiler samples animation tracks and packs
-geometry into flash. The device interpolates transforms, skins vertices, shades
-triangles and draws into a 480×480 RGB565 framebuffer.
+**Mote compiles Three.js scenes for microcontrollers.** The host samples
+animation tracks and packs geometry. The C renderer interpolates transforms,
+skins vertices, shades triangles and writes a texture or framebuffer.
 
-The first port targets the **SF32LB57 MosaicoX N16R8 QSPI** with a CO5300
-display and CST9220 touch input. The default player uses C and EPIC strip
-copies. A PocketJS checkout, JavaScript VM and WebGL context are unnecessary
-for that build.
+The SF32LB57 MosaicoX N16R8 QSPI port drives a CO5300 panel and CST9220 touch
+input. **PocketJS embeds a scene as a texture inside a TSX page.** Its host
+links the renderer and loads scene bytes from the application pack. The
+standalone player links scene arrays and owns the 480×480 framebuffer.
 
 ## Preview a scene
 
@@ -60,10 +59,33 @@ export `camera` separately. Export `clip` to select an animation. With no
 explicit clip, the compiler uses the single entry in `scene.animations` or a
 static pose. Scene modules execute on the build host.
 
-`bun run bake cube.ts` writes `.pocket-build/bake/actors.inc`. For an existing
-build pipeline, [compileScene(scene, camera?, clip?)](compiler/scene.ts)
-returns those C declarations as a string. Both entry points take standard
-Three.js objects.
+## Binary scenes for PocketJS
+
+```sh
+bun run bake examples/swim.ts --binary
+```
+
+This writes `.pocket-build/bake/scene.mote`. The PocketJS build calls
+[compileAsset(scene, camera?, clip?)](compiler/scene.ts) and packs its
+`Uint8Array` under `mote:<name>`. Set `POCKET_MOTE_ROOT` to this checkout.
+The companion example in PocketJS is `programs/sifli/mote`. The scene, camera
+and clip use Three.js on the build host. The TSX page controls playback,
+seeking and view angles on the device.
+
+**The v1 binary is little-endian.** A 128-byte header stores the magic
+`MOTE`, version, header and file sizes, vertex, cell, transform and key counts,
+loop duration in seconds, RGB565 background, flags and 25 floats for the
+camera and lights. The remaining arrays hold 16-byte vertices, 8-byte
+index cells and 14-byte transform keys in frame order. Each key contains a
+quaternion and translation that map the rest pose into world space.
+[The reader](runtime/asset.c) checks lengths, limits, indices and transforms
+before borrowing the arrays. Keep the input buffer aligned to four bytes and
+alive for the lifetime of its `mote_asset`. Serialize calls to `mote_draw`,
+which share raster scratch storage.
+
+For the standalone player, `bun run bake cube.ts` writes
+`.pocket-build/bake/actors.inc`. [compileScene](compiler/scene.ts) returns the
+C declarations for that build.
 
 ## Build for the SF32LB57
 
@@ -112,7 +134,8 @@ The port reserves **2,816 vertices, 3,072 index cells and 32 transforms**
 including the identity slot. A cell holds a triangle or a matching pair.
 Positions and transform translations use signed 16-bit units of 1/4096.
 Keep magnitudes below 8 scene units. Each skinned vertex costs 16 bytes,
-each cell 8 bytes, and each transform 14 bytes per key plus 8 bytes of bind data.
+each cell 8 bytes, and each transform 14 bytes per key. The standalone C
+arrays include 8 bytes of bind data per transform.
 The [C runtime](runtime/actors.c) interpolates the last key back to the first.
 
 ## Tests
@@ -123,7 +146,9 @@ bun run test
 ```
 
 The tests compare projected positions with Three.js, verify two-weight
-skinning and animation loops, and run the C rasterizer on the host.
+skinning and animation loops, and run the C rasterizer on the host. The
+binary reader test compares four orca frames against the linked C arrays
+and rejects truncated data and an index outside the vertex array.
 With `arm-none-eabi-gcc` and `qemu-system-arm` on PATH,
 `bash tests/mve/check.sh` compares scalar and Helium RGB565 output for
 60 frames of each scene on an emulated Cortex-M55. The SF32LB57 uses the

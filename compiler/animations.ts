@@ -34,7 +34,7 @@ function encode(matrix: THREE.Matrix4) {
   if (matrix.elements.some((v, i) => Math.abs(v - rigid.elements[i]) > 1e-5)) {
     throw new Error("Animated scale and shear are unsupported");
   }
-  return "{{" + fixed(rotation.toArray(), 32767) + "},{" + fixed(position.toArray(), 4096) + "}}";
+  return [...fixed(rotation.toArray(), 32767), ...fixed(position.toArray(), 4096)];
 }
 
 export function sampleAnimation(
@@ -44,7 +44,7 @@ export function sampleAnimation(
   fixedNodes: THREE.Object3D[],
 ) {
   const count = clip ? 48 : 1;
-  const tracks = meshes.flatMap((m) => m.transforms).map((read) => ({ read, keys: [] as string[] }));
+  const tracks = meshes.flatMap((m) => m.transforms).map((read) => ({ read, keys: [] as number[][] }));
   const mixer = new THREE.AnimationMixer(scene);
   if (clip) {
     if (!Number.isFinite(clip.duration) || clip.duration <= 0) throw new Error("Invalid clip duration");
@@ -79,7 +79,7 @@ export function sampleAnimation(
 
   // Slot zero is identity in the C skinning fast path. Static meshes and
   // parts moving as one group share slots regardless of their vertex count.
-  const slots = [Array<string>(count).fill(encode(new THREE.Matrix4()))];
+  const slots = [Array<number[]>(count).fill(encode(new THREE.Matrix4()))];
   const ids = new Map([[slots[0].join("|"), 0]]);
   let next = 0;
   for (const part of meshes) {
@@ -94,5 +94,5 @@ export function sampleAnimation(
     }
   }
   const frames = slots[0].flatMap((_, i) => slots.map((track) => track[i]));
-  return { frames, pivots: slots.map(() => "{{0,0,0},-1}") };
+  return { frames, slots: slots.length };
 }
