@@ -1,0 +1,22 @@
+{
+  "name": "pocket-mote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./compiler/scene.ts",
+  "scripts": {
+    "bake": "bun compiler/bake.ts",
+    "preview": "bun tools/preview.ts",
+    "firmware": "bun tools/firmware.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test tests"
+  },
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "@types/three": "0.185.4",
+    "typescript": "5.9.3"
+  }
+}

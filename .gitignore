@@ -1,0 +1,6 @@
+node_modules/
+.pocket-build/
+__pycache__/
+ports/sifli/project/build_*/
+.sconsign*
+.DS_Store

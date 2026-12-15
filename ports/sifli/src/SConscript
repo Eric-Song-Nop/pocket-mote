@@ -1,0 +1,13 @@
+import os
+from building import *
+
+src = ['panel.c', 'mpu.c']
+if os.getenv('MOTE_DEMO') == '1':
+    src += ['demo.c', 'quads.c']
+    if os.getenv('MOTE_NATIVE_ONLY') != '1':
+        src += ['script.c', 'heap.c']
+else:
+    src += ['main.c']
+group = DefineGroup('Mote', src, depend=[''], CPPPATH=[GetCurrentDir()],
+                    LOCAL_CCFLAGS=' -O3 -fno-math-errno -fno-trapping-math')
+Return('group')

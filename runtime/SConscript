@@ -1,0 +1,5 @@
+from building import *
+
+group = DefineGroup('MoteRuntime', Glob('*.c'), depend=[''], CPPPATH=[GetCurrentDir()],
+                    LOCAL_CCFLAGS=' -O3 -fno-math-errno -fno-trapping-math')
+Return('group')

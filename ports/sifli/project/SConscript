@@ -1,0 +1,41 @@
+import os
+import subprocess
+from building import *
+
+Import('SIFLI_SDK')
+env = GetCurrentEnv()
+cwd = GetCurrentDir()
+root = os.path.abspath(os.path.join(cwd, '../../..'))
+port = os.path.dirname(cwd)
+runtime = os.path.join(root, 'runtime')
+out = os.path.join(Dir('.').abspath, 'mote')
+demo = os.getenv('MOTE_DEMO') == '1'
+native = not demo or os.getenv('MOTE_NATIVE_ONLY') == '1'
+objs = SConscript(os.path.join(SIFLI_SDK, 'SConscript'), variant_dir='sifli_sdk', duplicate=0)
+
+# Run the small bake on each build. SCons checks content digests for the
+# generated header and the object that embeds the bytecode.
+subprocess.check_call(['bun', os.path.join(root, 'compiler', 'bake.ts'),
+                       os.getenv('MOTE_SCENE') or 'examples/scene.ts', out] +
+                      (['--demo'] if demo else []) + (['--native'] if native else []), cwd=root)
+env.AppendUnique(LINKFLAGS=['-Wl,--section-ordering-file=' + os.path.join(cwd, 'sram.ld')])
+env.AppendUnique(CPPPATH=[out, runtime, os.path.join(port, 'src')])
+env.AppendUnique(CPPDEFINES=['MOTE_MPU_OVERRIDE'])
+if demo:
+    env.AppendUnique(CPPDEFINES=['MOTE_DEMO'])
+if native:
+    env.AppendUnique(CPPDEFINES=['MOTE_NATIVE_ONLY'])
+else:
+    with open(os.path.join(out, 'quickjs.path')) as f:
+        quickjs = f.read().strip()
+    env.AppendUnique(CCFLAGS=['-isystem', quickjs])
+    env.AppendUnique(CPPDEFINES=['MOTE_HEAP_KB=512'])
+    # __DJGPP selects QuickJS-NG without pthreads, atomics or clock_gettime.
+    flags = env['CCFLAGS'] + ['-O2', '-D_GNU_SOURCE', '-DQUICKJS_NG_BUILD', '-D__DJGPP',
+                              '-fno-strict-aliasing', '-w', '-Wno-incompatible-pointer-types']
+    for unit in ('quickjs', 'dtoa', 'libregexp', 'libunicode'):
+        objs += env.Object(os.path.join(out, 'qjs_' + unit + '.o'),
+                           os.path.join(quickjs, unit + '.c'), CCFLAGS=flags)
+objs += SConscript(os.path.join(runtime, 'SConscript'), variant_dir='runtime', duplicate=0)
+objs += SConscript(os.path.join(port, 'src', 'SConscript'), variant_dir='src', duplicate=0)
+Return('objs')
