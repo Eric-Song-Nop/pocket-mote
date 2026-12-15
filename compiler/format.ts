@@ -3,7 +3,7 @@ export function fixed(values: number[], scale: number) {
   const limit = scale === 127 ? 127 : 32767;
   if (result.some((v) => !Number.isFinite(v) || Math.abs(v) > limit))
     throw new Error("Out of range skin data");
-  return result.join(",");
+  return result;
 }
 
 // This is the flash layout shared by standard Three.js scenes and the board benchmarks.
@@ -18,18 +18,7 @@ export function emitActor(
   view = "0",
 ) {
   const keys = frames.length / pivots.length;
-  if (!vertices.length || !faces.length) throw new Error("Scene contains no visible triangles");
-  if (vertices.length > 2816 || faces.length > 3072 || pivots.length > 32) {
-    throw new Error(
-      "Scene exceeds capacity: " +
-        vertices.length +
-        "/2816 vertices, " +
-        faces.length +
-        "/3072 cells, " +
-        pivots.length +
-        "/32 transforms",
-    );
-  }
+  checkCapacity(vertices.length, faces.length, pivots.length);
   const bytes = vertices.length * 16 + faces.length * 8 + pivots.length * 8 + frames.length * 14;
   console.log(
     `Mote: ${name} ${vertices.length} vertices, ${faces.length} cells, ${pivots.length} transforms, ${bytes} bytes + ${backdrop.length * 2} backdrop`,
@@ -49,4 +38,19 @@ ${backdrop.join(",").replace(/(.{100}[^,]*,)/g, "$1\n")}};
 static const actor ${name} = {"${name}", ${name}_points, ${name}_cells, ${name}_joints, ${name}_keys, ${name}_sky,
     ${vertices.length}, ${faces.length}, ${pivots.length}, ${keys}, ${seconds}, ${view}};
 `;
+}
+
+export function checkCapacity(points: number, cells: number, slots: number) {
+  if (!points || !cells) throw new Error("Scene contains no visible triangles");
+  if (points > 2816 || cells > 3072 || slots > 32) {
+    throw new Error(
+      "Scene exceeds capacity: " +
+        points +
+        "/2816 vertices, " +
+        cells +
+        "/3072 cells, " +
+        slots +
+        "/32 transforms",
+    );
+  }
 }

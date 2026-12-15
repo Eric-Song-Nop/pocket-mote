@@ -26,7 +26,7 @@ function influences(part: ReturnType<typeof bindMesh>, i: number) {
   return [a, b, Math.round((255 * blend) / total)];
 }
 
-export function appendGeometry(part: ReturnType<typeof bindMesh>, vertices: string[], cells: number[][]) {
+export function appendGeometry(part: ReturnType<typeof bindMesh>, vertices: number[][], cells: number[][]) {
   const { mesh, base } = part;
   const geometry = mesh.geometry;
   if (Object.keys(geometry.morphAttributes).length) throw new Error("Morph targets are unsupported");
@@ -81,19 +81,13 @@ export function appendGeometry(part: ReturnType<typeof bindMesh>, vertices: stri
       const channels = [rgb >> 16, (rgb >> 8) & 255, rgb & 255];
       const skin = influences(part, i);
       cache.set(id, vertices.length);
-      vertices.push(
-        "{{{" +
-          fixed(p.toArray(), 4096) +
-          "},{" +
-          fixed(n.toArray(), 127) +
-          "},{" +
-          channels +
-          "}}," +
-          skin +
-          "," +
-          Number(basic) +
-          "}",
-      );
+      vertices.push([
+        ...fixed(p.toArray(), 4096),
+        ...fixed(n.toArray(), 127),
+        ...channels,
+        ...skin,
+        Number(basic),
+      ]);
       return vertices.length - 1;
     };
 

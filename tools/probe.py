@@ -11,16 +11,16 @@ import zlib
 import serial
 
 
-def command(port, request, terminator):
+def command(port, request, terminator, *, prefix="three"):
     with serial.Serial(port, 1000000, timeout=0.2) as uart:
-        uart.write(f"three {request}\r".encode())
+        uart.write(f"{prefix} {request}\r".encode())
         data = bytearray()
         end = time.monotonic() + 90
         while time.monotonic() < end:
             data.extend(uart.read(4096))
             if re.search(terminator, data[-4200:]):
                 return data.decode("ascii", errors="replace")
-        raise TimeoutError(f"three {request}: {data[-240:]}")
+        raise TimeoutError(f"{prefix} {request}: {data[-240:]}")
 
 
 def summarize(logs, output, task="bench"):

@@ -6,7 +6,7 @@ import { CatmullRomCurve3, TorusKnotGeometry, TubeGeometry, Vector3 } from "thre
 import { buildScript } from "../tools/quickjs.ts";
 
 import { pack } from "./benchmarks.ts";
-import { compileScene } from "./scene.ts";
+import { compileAsset, compileScene } from "./scene.ts";
 import { pathToFileURL } from "node:url";
 import { foxScene } from "../examples/fox.ts";
 import { orcaScene } from "../examples/orca.ts";
@@ -95,10 +95,19 @@ export async function bakeModels(
   out: string,
   entry = process.env.MOTE_SCENE || "examples/scene.ts",
   demo = false,
+  binary = false,
 ) {
   const app = await import(pathToFileURL(resolve(entry)).href);
-  const scene = compileScene(app.default ?? app.scene, app.camera, app.clip);
   mkdirSync(out, { recursive: true });
+  if (binary) {
+    if (demo) throw new Error("--binary accepts one Three.js scene, remove --demo");
+    const path = join(out, "scene.mote");
+    const data = compileAsset(app.default ?? app.scene, app.camera, app.clip);
+    writeFileSync(path, data);
+    console.log(path, data.length, "bytes");
+    return;
+  }
+  const scene = compileScene(app.default ?? app.scene, app.camera, app.clip);
   if (!demo) {
     writeFileSync(join(out, "actors.inc"), scene);
     return;
@@ -123,6 +132,6 @@ if (import.meta.main) {
   const [entry, dir = ".pocket-build/bake"] = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
   const out = resolve(dir);
   const demo = process.argv.includes("--demo");
-  await bakeModels(out, entry, demo);
+  await bakeModels(out, entry, demo, process.argv.includes("--binary"));
   if (demo && !process.argv.includes("--native")) await buildScript(out);
 }

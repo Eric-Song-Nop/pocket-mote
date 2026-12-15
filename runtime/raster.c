@@ -4,6 +4,9 @@
 
 #include <math.h>
 #include <string.h>
+#if defined(MOTE_LIBRARY) && !defined(MOTE_HOST)
+#define MOTE_HOST
+#endif
 #ifdef MOTE_HOST
 #define ALIGN(n) _Alignas(n)
 #else
@@ -19,7 +22,11 @@
 #include "span_mve.h"
 #endif
 
+#if SCREEN % 24 == 0
 #define ROWS 24
+#else
+#define ROWS 16
+#endif
 _Static_assert(SCREEN % ROWS == 0, "full strips");
 #define WORDS ((MAX_CELLS * 2 + 31) / 32)
 static uint32_t bins[SCREEN / ROWS][WORDS];

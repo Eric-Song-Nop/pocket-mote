@@ -6,6 +6,7 @@
 #define TAU 6.283185307f
 _Static_assert(sizeof(skinned_vertex) == 16 && sizeof(joint) == 8 && sizeof(keyframe) == 14,
                "skin ABI");
+#ifndef MOTE_LIBRARY
 #include "actors.inc"
 
 const actor *const scenes[ACTORS] = {
@@ -13,6 +14,7 @@ const actor *const scenes[ACTORS] = {
     &fox, &orca,
 #endif
     &app};
+#endif
 
 typedef struct {
   float r[3][3], t[3];
@@ -52,9 +54,13 @@ static void palette(const actor *a, float phase, affine *matrices) {
   const unsigned i = (unsigned)frame, next = (i + 1) % a->key_count;
   const keyframe *first = a->keys + i * a->joint_count, *second = a->keys + next * a->joint_count;
   for (unsigned j = 0; j < a->joint_count; ++j) {
-    const joint *bind = a->joints + j;
     const affine local = interpolate(first + j, second + j, frame - i);
     affine *dst = matrices + j;
+    if (!a->joints) {
+      *dst = local; /* .mote keys are already rest-world to posed-world transforms. */
+      continue;
+    }
+    const joint *bind = a->joints + j;
     float pivot[3];
     for (int k = 0; k < 3; ++k)
       pivot[k] = UNITS * bind->pivot[k];
@@ -117,8 +123,8 @@ static void project_scene(const actor *a, const affine *bones, float pitch, floa
       continue;
     }
     const float w = 1 / d;
-    const float x = 240 + lens[0] * w * (dot(view[0], v.p) + camera->view[0][3]);
-    const float y = 240 - lens[1] * w * (dot(view[1], v.p) + camera->view[1][3]);
+    const float x = SCREEN * 0.5f + (SCREEN / 480.0f) * lens[0] * w * (dot(view[0], v.p) + camera->view[0][3]);
+    const float y = SCREEN * 0.5f - (SCREEN / 480.0f) * lens[1] * w * (dot(view[1], v.p) + camera->view[1][3]);
     if (fabsf(x) > 1e6f || fabsf(y) > 1e6f) {
       screen[i] = (projected){0};
       continue;

@@ -2,7 +2,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define SCREEN 480
+#ifndef MOTE_SIZE
+#define MOTE_SIZE 480
+#endif
+#define SCREEN MOTE_SIZE
 #define MAX_FACES 1536
 /* The rigid models share projection buffers with the larger scenes. */
 #define MAX_POINTS 2816
