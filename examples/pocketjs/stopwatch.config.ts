@@ -1,7 +1,12 @@
 import { defineHostConfig } from "@pocketjs/framework/host-config";
+import { m5stackStopwatch } from "@pocketjs/targets/m5stack-stopwatch";
+import { mote3dModule } from "./native/mote.ts";
 
 export default defineHostConfig({
-  hosts: ["./stopwatch/pocket.host.json"],
+  host: m5stackStopwatch.compose({
+    mode: "js",
+    modules: [mote3dModule],
+  }),
   app: {
     id: "dev.pocket-nexus.mote",
     title: "Ocean Atlas",

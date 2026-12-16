@@ -3,7 +3,7 @@ import { Screen, Text, View, useViewport, type NodeMirror } from "@pocketjs/fram
 import { createGesture } from "@pocketjs/framework/gesture";
 import { BTN } from "@pocketjs/framework/input";
 import { onButtonPress } from "@pocketjs/framework/lifecycle";
-import { Canvas, useScene } from "@pocketjs/framework/mote";
+import { Canvas, useScene } from "../../../pocketjs/index.ts";
 
 export function OceanAtlas() {
   const { w, h } = useViewport()();

@@ -3,7 +3,7 @@ import { Text, View, type NodeMirror } from "@pocketjs/framework/components";
 import { createGesture } from "@pocketjs/framework/gesture";
 import { BTN } from "@pocketjs/framework/input";
 import { onButtonPress, onFrame } from "@pocketjs/framework/lifecycle";
-import { Canvas, useScene } from "@pocketjs/framework/mote";
+import { Canvas, useScene } from "../../../../pocketjs/index.ts";
 import { BezelPip, BezelRing } from "../BezelRing";
 import { chime, createImuTracker, formatChrono, nowMs, pulse } from "../hardware";
 

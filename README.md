@@ -65,14 +65,18 @@ static pose. Scene modules execute on the build host.
 bun run bake examples/swim.ts --binary
 ```
 
-This writes `.pocket-build/bake/scene.mote`. The PocketJS build calls
-[compileAsset(scene, camera?, clip?)](compiler/scene.ts) and packs its
-`Uint8Array` under `mote:<name>`. Set `POCKET_MOTE_ROOT` to this checkout.
-[Ocean Atlas](examples/pocketjs/README.md) runs one Solid TSX page on the
-[SF32LB57 MosaicoX](examples/pocketjs/sf32lb57/README.md) and the
-[ESP32-S3 StopWatch](examples/pocketjs/stopwatch/README.md). The scene,
-camera and clip use Three.js on the build host. The TSX page controls
-playback, seeking and view angles on the device.
+This writes `.pocket-build/bake/scene.mote`. The PocketJS build invokes
+[bakeMoteScenes](pocketjs/baker.ts) through PocketJS's `.pak` asset hook,
+compiling each Three.js scene with [compileAsset(scene, camera?, clip?)](compiler/scene.ts)
+and packing its `Uint8Array` under `mote:<name>`.
+[PocketJS examples](examples/pocketjs/README.md) build firmware for the
+[SF32LB57 MosaicoX](examples/pocketjs/sf32lb57.config.ts) and the
+[ESP32-S3 StopWatch](examples/pocketjs/stopwatch.config.ts) (plus the
+4-in-1 [Mote Dial](examples/pocketjs/stopwatch-dial.config.ts) suite)
+by composing board targets from `@pocketjs/targets` with Mote's native
+renderer module (`examples/pocketjs/native/mote.ts`). The scene, camera
+and clip use Three.js on the build host. The TSX page controls playback,
+seeking and view angles on the device through [`pocketjs/index.ts`](pocketjs/index.ts).
 
 **The v1 binary is little-endian.** A 128-byte header stores the magic
 `MOTE`, version, header and file sizes, vertex, cell, transform and key counts,

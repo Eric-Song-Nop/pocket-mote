@@ -1,0 +1,21 @@
+#!/bin/sh
+# Runs the Pocket CLI from $POCKETJS_ROOT (default: ../pocketjs) with POCKET_MOTE_ROOT set.
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+pocketjs="${POCKETJS_ROOT:-$root/../pocketjs}"
+if [ ! -f "$pocketjs/tools/pocket.ts" ]; then
+  echo "tools/pocket: PocketJS checkout not found at $pocketjs (set POCKETJS_ROOT)" >&2
+  exit 1
+fi
+pocketjs=$(CDPATH='' cd -- "$pocketjs" && pwd)
+bun=$(command -v bun || true)
+if [ -z "$bun" ] && [ -x "$HOME/.bun/bin/bun" ]; then
+  bun="$HOME/.bun/bin/bun"
+fi
+if [ -z "$bun" ]; then
+  echo "tools/pocket: bun not found on PATH or in ~/.bun/bin" >&2
+  exit 127
+fi
+export POCKET_MOTE_ROOT="$root"
+export POCKETJS_ROOT="$pocketjs"
+export POCKETJS_FRAMEWORK_ROOT="$pocketjs"
+exec "$bun" "$pocketjs/tools/pocket.ts" "$@"

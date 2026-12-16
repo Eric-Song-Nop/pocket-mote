@@ -1,7 +1,11 @@
 import { defineHostConfig } from "@pocketjs/framework/host-config";
+import { sifliSf32lb57MosaicoX } from "@pocketjs/targets/sifli-sf32lb57-mosaicox";
+import { mote3dModule } from "./native/mote.ts";
 
 export default defineHostConfig({
-  hosts: ["./sf32lb57/pocket.host.json"],
+  host: sifliSf32lb57MosaicoX.compose({
+    modules: [mote3dModule],
+  }),
   app: {
     id: "dev.pocket-nexus.mote",
     title: "Ocean Atlas",

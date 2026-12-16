@@ -1,7 +1,13 @@
 import { defineHostConfig } from "@pocketjs/framework/host-config";
+import { m5stackStopwatch } from "@pocketjs/targets/m5stack-stopwatch";
+import { mote3dModule } from "./native/mote.ts";
+import { stopwatchDialModule } from "./native/stopwatch_dial.ts";
 
 export default defineHostConfig({
-  hosts: ["./stopwatch/pocket.host.json"],
+  host: m5stackStopwatch.compose({
+    mode: "js",
+    modules: [mote3dModule, stopwatchDialModule],
+  }),
   app: {
     id: "dev.pocket-nexus.mote.dial",
     title: "Mote Dial",
