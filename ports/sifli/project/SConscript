@@ -18,8 +18,11 @@ objs = SConscript(os.path.join(SIFLI_SDK, 'SConscript'), variant_dir='sifli_sdk'
 subprocess.check_call(['bun', os.path.join(root, 'compiler', 'bake.ts'),
                        os.getenv('MOTE_SCENE') or 'examples/scene.ts', out] +
                       (['--demo'] if demo else []) + (['--native'] if native else []), cwd=root)
+board_bsp = os.getenv('POCKET_SIFLI_BOARD_BSP') or os.path.join(
+    root, 'node_modules', '@pocketjs', 'targets', 'targets', 'sifli-sf32lb57-mosaicox', 'bsp'
+)
 env.AppendUnique(LINKFLAGS=['-Wl,--section-ordering-file=' + os.path.join(cwd, 'sram.ld')])
-env.AppendUnique(CPPPATH=[out, runtime, os.path.join(port, 'src')])
+env.AppendUnique(CPPPATH=[out, runtime, os.path.join(port, 'src'), board_bsp])
 env.AppendUnique(CPPDEFINES=['MOTE_MPU_OVERRIDE'])
 if demo:
     env.AppendUnique(CPPDEFINES=['MOTE_DEMO'])
@@ -36,6 +39,7 @@ else:
     for unit in ('quickjs', 'dtoa', 'libregexp', 'libunicode'):
         objs += env.Object(os.path.join(out, 'qjs_' + unit + '.o'),
                            os.path.join(quickjs, unit + '.c'), CCFLAGS=flags)
+objs += env.Object(os.path.join(out, 'mosaico.o'), os.path.join(board_bsp, 'mosaico.c'))
 objs += SConscript(os.path.join(runtime, 'SConscript'), variant_dir='runtime', duplicate=0)
 objs += SConscript(os.path.join(port, 'src', 'SConscript'), variant_dir='src', duplicate=0)
 Return('objs')

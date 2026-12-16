@@ -1,7 +1,7 @@
 import os
 from building import *
 
-src = ['panel.c', 'mosaico.c', 'mpu.c']
+src = ['panel.c', 'mpu.c']
 if os.getenv('MOTE_DEMO') == '1':
     src += ['demo.c', 'quads.c']
     if os.getenv('MOTE_NATIVE_ONLY') != '1':

@@ -180,7 +180,7 @@ checkout at that revision for offline use.
 
 The board package targets MosaicoX N16R8 QSPI with TCA9555 power control,
 CO5300 and CST9220. Check the [board wiring](https://github.com/weixuna/sf-mosaico)
-and the [partition table](../ports/sifli/boards/sf32lb57ey_mosaicox_n16r8-qspi/ptab.json)
+and the [partition table](https://github.com/pocket-nexus/pocket-targets/blob/main/targets/sifli-sf32lb57-mosaicox/boards/sf32lb57ey_mosaicox_n16r8-qspi/ptab.json)
 before flashing. Set `port` to the board's UART. This replaces the HCPU
 application and flash table on a board with the matching bootloader.
 For a blank board, include `"$build/bootloader/bootloader.bin"@0x14010000`.

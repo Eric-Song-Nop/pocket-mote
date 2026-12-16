@@ -17,7 +17,7 @@
     "test": "bun test tests"
   },
   "dependencies": {
-    "@pocketjs/targets": "github:pocket-nexus/pocket-targets#38a5622e3818e2413fb9d9ab05ccc0f8175ac5a5",
+    "@pocketjs/targets": "github:pocket-nexus/pocket-targets#4af42cdf1343bca1ac461a623d6387b164975568",
     "three": "0.185.1"
   },
   "devDependencies": {

@@ -58,10 +58,7 @@ copyright notice are in LICENSE.
 
 SiFli and MosaicoX
 
-The board package and drivers in ports/sifli/boards and ports/sifli/peripherals
-use the MosaicoX BSP supplied with the project. The reference board design
-is https://github.com/weixuna/sf-mosaico. The files retain their source
-headers. Code marked Apache-2.0 is covered by LICENSES/Apache-2.0.txt.
-
-SPDX-FileCopyrightText: 2019-2022 SiFli Technologies(Nanjing) Co., Ltd
-SPDX-FileCopyrightText: 2026 SiFli Technologies(Nanjing) Co., Ltd
+The SF32LB57 MosaicoX board package, peripheral drivers (CO5300, CST9220) and
+TCA9555 board helper are consumed from @pocketjs/targets
+(https://github.com/pocket-nexus/pocket-targets). The reference board design is
+https://github.com/weixuna/sf-mosaico.
