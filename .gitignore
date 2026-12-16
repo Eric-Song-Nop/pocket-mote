@@ -4,3 +4,6 @@ __pycache__/
 ports/sifli/project/build_*/
 .sconsign*
 .DS_Store
+
+# PocketJS writes a resolved plan per host.
+/.pocket/

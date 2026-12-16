@@ -9,5 +9,6 @@
     "skipLibCheck": true,
     "types": ["bun"]
   },
-  "include": ["compiler", "examples", "tools", "ports/sifli/device.ts", "tests"]
+  "include": ["compiler", "examples", "tools", "ports/sifli/device.ts", "tests"],
+  "exclude": ["examples/pocketjs"]
 }
