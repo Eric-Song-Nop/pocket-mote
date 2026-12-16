@@ -29,6 +29,22 @@ bash examples/pocketjs/stopwatch/build.sh
 ```
 
 The output is `.pocket-build/pocketjs/stopwatch/idf/mote_stopwatch.bin`.
+
+### Build Mote Dial (4-in-1 3D Watch Suite)
+
+Pass `dial` to build the multi-app circular watch suite ([`dial/`](../dial/DialApp.tsx)):
+- **CHRONO**: 3D mechanical tourbillon stopwatch synced to live milliseconds with lap splits and unwind reset.
+- **FATE D20**: 3D jewel crystal polyhedron with flick physics, physical shake-to-roll (BMI270 IMU), D20/D6/D100 and Oracle modes.
+- **ORBIT**: 3D solar orrery reflex timing game with an outer target lock arc aligned to the orbiting moon.
+- **FOX PET**: Interactive 3D meadow fox companion with petting, treats, shake zoomies and a 4-4-4-4 Zen breathing pacer.
+
+All four mini-apps support touch gestures, front buttons (`KEYA` primary, `KEYB` secondary), BMI270 tilt/shake, vibration feedback and speaker chimes.
+
+```sh
+bash examples/pocketjs/stopwatch/build.sh dial
+```
+
+The output is `.pocket-build/pocketjs/stopwatch-dial/idf/mote_stopwatch.bin`.
 For a StopWatch with a matching [partition table](partitions.csv), a working
 bootloader and a backup, select the USB Serial/JTAG port by MAC and write
 the **factory application at 0x10000**. This leaves the bootloader, partition

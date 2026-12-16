@@ -1,0 +1,6 @@
+{
+  "tourbillon": "./scenes/tourbillon.ts",
+  "dice": "./scenes/dice.ts",
+  "orrery": "./scenes/orrery.ts",
+  "fox": "./scenes/fox.ts"
+}

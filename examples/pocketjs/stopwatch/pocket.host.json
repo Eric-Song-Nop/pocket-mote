@@ -11,6 +11,6 @@
     "animation": "repaint"
   },
   "panel": { "primary": [466, 466] },
-  "capabilities": ["input.touch", "text.glyphs.baked", "ui.mote"],
+  "capabilities": ["input.buttons", "input.touch", "text.glyphs.baked", "ui.mote"],
   "input": { "touchContacts": 1, "coordinateBits": 10 }
 }
