@@ -1,0 +1,20 @@
+menu "Mote 3D (mote_plugin)"
+
+    config MOTE_MAX_POINTS
+        int "Most vertices a scene may have"
+        range 64 2816
+        default 2816
+        help
+            Sizes the projection and colour buffers in internal RAM (about
+            28 bytes per vertex). Lower it when every scene of the
+            application is smaller, to leave internal RAM for Wi-Fi and TLS.
+
+    config MOTE_MAX_CELLS
+        int "Most index cells a scene may have"
+        range 64 3072
+        default 3072
+        help
+            Sizes the triangle bins in internal RAM (about 1.5 bytes per cell
+            at a 256 px canvas).
+
+endmenu

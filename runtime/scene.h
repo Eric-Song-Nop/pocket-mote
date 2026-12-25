@@ -7,9 +7,16 @@
 #endif
 #define SCREEN MOTE_SIZE
 #define MAX_FACES 1536
-/* The rigid models share projection buffers with the larger scenes. */
+/* The rigid models share projection buffers with the larger scenes. A port
+ * whose scenes are smaller may lower both: the projection, colour and bin
+ * buffers scale with them (about 27 bytes per point and 1.5 per cell at 256
+ * px), and asset.c rejects a scene above them. */
+#ifndef MAX_POINTS
 #define MAX_POINTS 2816
+#endif
+#ifndef MAX_CELLS
 #define MAX_CELLS 3072
+#endif
 #define BACKGROUND 0x080c18u
 #define FOCAL 640.0f
 #define DISTANCE 3.2f

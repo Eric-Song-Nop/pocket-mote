@@ -14,6 +14,10 @@ idf_component_register(
     PRIV_REQUIRES pocket_guest_quickjs esp_timer
 )
 target_compile_definitions(${COMPONENT_LIB} PRIVATE MOTE_LIBRARY MOTE_SIZE=256)
+if(CONFIG_MOTE_MAX_POINTS AND CONFIG_MOTE_MAX_CELLS)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE
+        MAX_POINTS=${CONFIG_MOTE_MAX_POINTS} MAX_CELLS=${CONFIG_MOTE_MAX_CELLS})
+endif()
 target_compile_options(${COMPONENT_LIB} PRIVATE -O3 -fno-math-errno -fno-trapping-math)
 # Inline fminf/fmaxf in the hot raster and skinning loops on Xtensa while
 # keeping strict IEEE checks in asset.c and the JS bridge.
