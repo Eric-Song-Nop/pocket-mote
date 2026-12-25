@@ -7,3 +7,6 @@ ports/sifli/project/build_*/
 
 # PocketJS writes a resolved plan per host.
 /.pocket/
+# Build output of `pocket compile/build --config examples/pocketjs/<target>.config.ts`.
+/examples/pocketjs/.pocket/
+/examples/pocketjs/dist/
