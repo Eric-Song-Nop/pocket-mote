@@ -18,10 +18,14 @@
   },
   "dependencies": {
     "@pocketjs/targets": "github:pocket-nexus/pocket-targets#4af42cdf1343bca1ac461a623d6387b164975568",
+    "jpeg-js": "0.4.4",
+    "meshoptimizer": "1.3.0",
+    "pngjs": "7.0.0",
     "three": "0.185.1"
   },
   "devDependencies": {
     "@types/bun": "1.3.14",
+    "@types/pngjs": "6.0.5",
     "@types/three": "0.185.4",
     "solid-js": "1.9.14",
     "typescript": "5.9.3"
