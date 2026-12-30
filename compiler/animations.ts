@@ -8,18 +8,35 @@ export function bindMesh(mesh: THREE.Mesh) {
   const skin = mesh as THREE.SkinnedMesh;
   if (skin.isSkinnedMesh && !skin.skeleton) throw new Error("SkinnedMesh needs a bound skeleton");
 
+  // Simplification can leave many unweighted joints. Their motion still
+  // propagates to children, but they need no transform in the device palette.
+  const used = new Set<number>();
+  const { skinIndex, skinWeight } = mesh.geometry.attributes;
+  if (skin.isSkinnedMesh && skinIndex && skinWeight) {
+    const index = mesh.geometry.getIndex();
+    const count = index?.count ?? skinWeight.count;
+    for (let k = 0; k < count; k++) {
+      const i = index ? index.getX(k) : k;
+      for (let j = 0; j < 4; j++) {
+        if (skinWeight.getComponent(i, j)) used.add(skinIndex.getComponent(i, j));
+      }
+    }
+  }
+
   // The stored points are in rest-world space. Fold Three's bind matrices and
   // the animated hierarchy into a rigid delta for each bone, once per key.
   const transforms = skin.isSkinnedMesh
-    ? skin.skeleton.bones.map(
-        (bone, i) => () =>
-          new THREE.Matrix4()
-            .copy(skin.matrixWorld)
-            .multiply(skin.bindMatrixInverse)
-            .multiply(bone.matrixWorld)
-            .multiply(skin.skeleton.boneInverses[i])
-            .multiply(skin.bindMatrix)
-            .multiply(inverse),
+    ? skin.skeleton.bones.map((bone, i) =>
+        !used.has(i)
+          ? undefined
+          : () =>
+              new THREE.Matrix4()
+                .copy(skin.matrixWorld)
+                .multiply(skin.bindMatrixInverse)
+                .multiply(bone.matrixWorld)
+                .multiply(skin.skeleton.boneInverses[i])
+                .multiply(skin.bindMatrix)
+                .multiply(inverse),
       )
     : [() => new THREE.Matrix4().multiplyMatrices(mesh.matrixWorld, inverse)];
   return { mesh, base, transforms, slots: [] as number[] };
@@ -70,7 +87,9 @@ export function sampleAnimation(
     for (let i = 0; i < count; ++i) {
       if (clip) mixer.setTime((i * clip.duration) / count);
       scene.updateMatrixWorld(true);
-      for (const track of tracks) track.keys.push(encode(track.read()));
+      for (const track of tracks) {
+        if (track.read) track.keys.push(encode(track.read()));
+      }
     }
   } finally {
     mixer.stopAllAction();
@@ -85,6 +104,10 @@ export function sampleAnimation(
   for (const part of meshes) {
     for (let i = 0; i < part.transforms.length; i++) {
       const { keys } = tracks[next++];
+      if (!keys.length) {
+        part.slots.push(0);
+        continue;
+      }
       const key = keys.join("|");
       if (!ids.has(key)) {
         ids.set(key, slots.length);

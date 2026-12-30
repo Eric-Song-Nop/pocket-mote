@@ -43,8 +43,9 @@ and a translation in 14 bytes. The mesh, skeleton and tracks occupy
 normalized linear interpolation for rotations. It composes the parent
 transforms, applies inverse bind translations and blends positions and
 normals. These rigs have parallel bind axes, unit scale and at most two
-influences per vertex. They use a custom geometry builder. Arbitrary glTF
-rigs, shaders and morph targets require a separate converter.
+influences per vertex. They use a custom geometry builder. For embedded
+glTF rigs, use the [GLB importer](../README.md#import-an-animated-glb)
+within Mote's transform budget. Shaders and morph animation remain unsupported.
 
 [raster.c](../runtime/raster.c) computes a horizontal gradient for depth and each
 color channel per triangle in a strip. The pixel loop uses fixed-point
@@ -63,6 +64,40 @@ with Three.js at nine times, including fractional keys and the loop boundary,
 with a limit of 0.001 mesh units. Checksummed board captures at fox keys
 0 and 21 and orca keys 11 and 32 matched the host RGB565 frames at all
 230,400 pixels per frame.
+
+## Time a GLB on the host
+
+The host test below runs the C renderer at 256×256 without the device SDK.
+It compares the same simplified vertices and camera with and without a clip.
+Load the model once so that motion-aware simplification stays identical.
+
+```sh
+export MOTE_GLB=/path/to/animated.glb
+out=.pocket-build/glb-bench
+mkdir -p "$out"
+MOTE_GLB_ANIM=native bun -e '
+  import { compileAsset } from "./compiler/scene.ts";
+  import scene, { camera } from "./examples/glb.ts";
+  await Bun.write(".pocket-build/glb-bench/moving.mote", compileAsset(scene, camera));
+  scene.animations.length = 0;
+  await Bun.write(".pocket-build/glb-bench/still.mote", compileAsset(scene, camera));
+'
+cc -std=c11 -O3 -DMOTE_LIBRARY -DMOTE_SIZE=256 -Iruntime tools/bench-asset.c \
+  runtime/scene.c runtime/actors.c runtime/raster.c runtime/asset.c -lm -o "$out/bench"
+"$out/bench" "$out/still.mote" "$out/moving.mote"
+```
+
+Each number is the median of 11 rounds of 192 frames after one warmup
+round. `transform` measures palette interpolation, skinning and projection.
+`total` times the complete `mote_draw` call including those steps, lighting,
+BGR565 conversion and rasterization. Changing silhouettes and overdraw can
+change total time even with identical vertex counts. Neither timing includes
+JS scheduling or LCD transfer. Host timings cannot predict board FPS.
+
+Each animated transform occupies 48 × 14 = 672 bytes in the asset, including
+the identity slot. A static asset needs one key per transform. Vertex records
+remain 16 bytes. At runtime, the transform cost depends on both the slot count
+and how many vertices take the static, single-joint or two-joint path.
 
 ## CPU rendering with and without display transfers
 
