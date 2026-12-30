@@ -8,6 +8,10 @@ struct JSContext;
 typedef struct pocket_mote pocket_mote;
 typedef struct {
   uint32_t frames, draw_cycles, upload_cycles;
+  /* Last texture drawn, valid only until the next draw or detach. */
+  const uint16_t *pixels;
+  uint16_t points, cells, keys, slots;
+  float phase, pitch, yaw;
 } pocket_mote_stats;
 /* Both clocks wrap at 32 bits. Use the same core for each pair of cycle reads. */
 pocket_mote *pocket_mote_attach(struct JSContext *ctx, uint32_t (*millis)(void),

@@ -1,6 +1,5 @@
-// A low-poly toadstool diorama: red cap with white spots, cream stem, gills,
-// a smaller companion and a grass disc. Colors are vertex colors; the cap
-// sways on its stem while the diorama turns once per loop.
+// Two low-poly toadstools with red caps, white spots, cream stems and gills.
+// The caps sway on their stems while the pair turns once per loop.
 import * as THREE from "three";
 
 const scene = new THREE.Scene();
@@ -99,16 +98,6 @@ function toadstool(name: string, scale: number, segments: number, rings: number)
 const diorama = new THREE.Group();
 diorama.name = "diorama";
 scene.add(diorama);
-
-const grass = new THREE.LatheGeometry(
-  profile(5, (t) => [1.45 * t + 1e-4, 0.08 * (1 - t * t)]).reverse(),
-  36,
-);
-paint(grass, (p) => {
-  const n = 0.5 + 0.25 * Math.sin(9 * p.x + 3 * p.z) + 0.25 * Math.cos(7 * p.z - 2 * p.x);
-  return new THREE.Color(0x2f7d3a).lerp(new THREE.Color(0x6fbf4a), n);
-});
-diorama.add(new THREE.Mesh(grass, material));
 
 const hero = toadstool("hero", 1, 40, 15);
 hero.position.set(-0.15, 0.06, 0.05);

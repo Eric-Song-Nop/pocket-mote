@@ -148,6 +148,14 @@ int32_t pocket_mote_draw(pocket_mote *host, pocket_runtime *runtime, pocket_mote
       out->frames++;
       out->draw_cycles += upload - start;
       out->upload_cycles += host->cycles() - upload;
+      out->pixels = host->pixels;
+      out->points = l->asset.scene.point_count;
+      out->cells = l->asset.scene.cell_count;
+      out->keys = l->asset.scene.key_count;
+      out->slots = l->asset.scene.joint_count;
+      out->phase = l->phase;
+      out->pitch = l->pitch;
+      out->yaw = l->yaw;
     }
     l->dirty = false;
   }

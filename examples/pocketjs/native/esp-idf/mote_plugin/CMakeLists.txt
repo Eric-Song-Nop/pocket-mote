@@ -15,6 +15,10 @@ idf_component_register(
 )
 target_compile_definitions(${COMPONENT_LIB} PRIVATE MOTE_LIBRARY MOTE_SIZE=256)
 target_compile_options(${COMPONENT_LIB} PRIVATE -O3 -fno-math-errno -fno-trapping-math)
+if("$ENV{MOTE_SUGARAT_PROFILE}" STREQUAL "1")
+    target_sources(${COMPONENT_LIB} PRIVATE "src/profile.c")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE MOTE_SUGARAT_PROFILE=1)
+endif()
 # Inline fminf/fmaxf in the hot raster and skinning loops on Xtensa while
 # keeping strict IEEE checks in asset.c and the JS bridge.
 set_source_files_properties(

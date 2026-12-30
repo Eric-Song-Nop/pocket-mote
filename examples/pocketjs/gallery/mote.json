@@ -1,0 +1,5 @@
+{
+  "crab": "./crab.ts",
+  "teapot": "./teapot.ts",
+  "submarine": "./submarine.ts"
+}

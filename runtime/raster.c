@@ -39,6 +39,18 @@ static sample point(const projected *p, uint32_t color) {
   return (sample){p->x, p->y, p->w * 131072, (color >> 16) & 255, (color >> 8) & 255, color & 255};
 }
 
+/* First pixel whose center is at or beyond this edge. Xtensa GCC otherwise
+ * emits a libm call and a second float-to-int conversion on every scanline. */
+static inline int pixel_boundary(float edge) {
+#if defined(__XTENSA__) && __XCHAL_HAVE_FP
+  int pixel;
+  __asm__("ceil.s %0, %1, 0" : "=a"(pixel) : "f"(edge - 0.5f));
+  return pixel;
+#else
+  return (int)ceilf(edge - 0.5f);
+#endif
+}
+
 static void triangle(uint16_t *tile, int top, sample a, sample b, sample c) {
   if (a.y > b.y) {
     sample t = a;
@@ -55,7 +67,7 @@ static void triangle(uint16_t *tile, int top, sample a, sample b, sample c) {
     a = b;
     b = t;
   }
-  const int first = (int)ceilf(a.y - 0.5f), end = (int)ceilf(c.y - 0.5f);
+  const int first = pixel_boundary(a.y), end = pixel_boundary(c.y);
   if (end <= top || first >= top + ROWS || first == end)
     return;
   /* For a plane over a triangle, the horizontal gradients are constant.
@@ -86,8 +98,8 @@ static void triangle(uint16_t *tile, int top, sample a, sample b, sample c) {
     const float line = y + 0.5f, t = (line - a.y) * ac;
     const float x1 = a.x + (c.x - a.x) * t;
     const float x2 = line < b.y ? a.x + (line - a.y) * ab : b.x + (line - b.y) * bc;
-    const int start = (int)fmaxf(0, ceilf(fminf(x1, x2) - 0.5f));
-    const int stop = (int)fminf(SCREEN, ceilf(fmaxf(x1, x2) - 0.5f));
+    const int left = pixel_boundary(fminf(x1, x2)), right = pixel_boundary(fmaxf(x1, x2));
+    const int start = left < 0 ? 0 : left, stop = right > SCREEN ? SCREEN : right;
     if (start >= stop)
       continue;
     const float dx = start + 0.5f - x1;
