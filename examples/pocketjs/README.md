@@ -13,6 +13,8 @@ renderer-agnostic.
 | [`sf32lb57.config.ts`](sf32lb57.config.ts) | [Ocean Atlas](app/OceanAtlas.tsx) | `@pocketjs/targets/sifli-sf32lb57-mosaicox` | 480×480 CO5300 with EPIC scaling | `mote3dModule` |
 | [`stopwatch.config.ts`](stopwatch.config.ts) | [Ocean Atlas](app/OceanAtlas.tsx) | `@pocketjs/targets/m5stack-stopwatch` | 466×466 CO5300 with software scaling and DMA | `mote3dModule` |
 | [`stopwatch-dial.config.ts`](stopwatch-dial.config.ts) | [Mote Dial](dial/DialApp.tsx) | `@pocketjs/targets/m5stack-stopwatch` | 466×466 CO5300 with software scaling and DMA | `mote3dModule`, `stopwatchDialModule` |
+| [`sugarat-gallery.config.ts`](sugarat-gallery.config.ts) | [Meshy gallery](gallery/README.md) | `@pocketjs/targets/sugarat-esp32s3-round` | 360×360 ST77916 with a centered 256×256 texture | `mote3dModule` |
+| [`sugarat-duo.config.ts`](sugarat-duo.config.ts) | [DeepSeek sea duo](sea-duo/README.md) | `@pocketjs/targets/sugarat-esp32s3-round` | 360×360 ST77916 with a centered 256×256 texture | Four precompiled Mote scenes |
 
 ## Prerequisites
 
@@ -21,7 +23,7 @@ renderer-agnostic.
    platform hooks ([pocket-nexus/pocketjs#818](https://github.com/pocket-nexus/pocketjs/pull/818)).
    Set `POCKETJS_ROOT` if that checkout is outside `../pocketjs`.
 2. Device toolchain for the target you build:
-   - **ESP32-S3 StopWatch**: ESP-IDF (`IDF_PATH`, `export.sh`, or `~/esp/esp-idf`)
+   - **ESP32-S3 StopWatch and Sugarat**: ESP-IDF (`IDF_PATH`, `export.sh`, or `~/esp/esp-idf`)
      and the Espressif Rust toolchain (`esp`).
    - **SF32LB57 MosaicoX**: SiFli SDK (`SIFLI_SDK`, `SIFLI_SDK_PATH`, `RTT_ROOT`,
      or `~/Documents/OpenSiFli/SiFli-SDK`), Arm GCC (`arm-none-eabi-gcc`), and

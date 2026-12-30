@@ -1,0 +1,274 @@
+{
+  "crabStill": {
+    "id": "T1",
+    "points": 2502,
+    "cells": 2650,
+    "slots": 1,
+    "keys": 1,
+    "windows": [],
+    "screens": [
+      {
+        "file": "crabStill.png",
+        "checksum": "a787b632",
+        "phase": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "differentPixels": 0,
+        "rawSha256": "7955fbb3c59f5357f8f84cf106e72ddf68c373b1310a40194084d68aea22c587"
+      },
+      {
+        "file": "crabStill-2.png",
+        "checksum": "a787b632",
+        "phase": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "differentPixels": 0,
+        "rawSha256": "7955fbb3c59f5357f8f84cf106e72ddf68c373b1310a40194084d68aea22c587"
+      }
+    ]
+  },
+  "jellyStill": {
+    "id": "T2",
+    "points": 2502,
+    "cells": 2645,
+    "slots": 1,
+    "keys": 1,
+    "windows": [],
+    "screens": [
+      {
+        "file": "jellyStill.png",
+        "checksum": "2554d1e2",
+        "phase": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "differentPixels": 0,
+        "rawSha256": "e1514873cefa9e96bce319b319c4b618ac0f0af2bddb52e7eed98a19d26a5746"
+      }
+    ]
+  },
+  "crabLive": {
+    "id": "T3",
+    "points": 2502,
+    "cells": 2650,
+    "slots": 11,
+    "keys": 48,
+    "windows": [
+      {
+        "points": 2502,
+        "cells": 2650,
+        "frames": 81,
+        "elapsed_us": 4049815,
+        "draw_us": 28386,
+        "draw95_us": 28630,
+        "upload_us": 4539,
+        "gap95_us": 51344,
+        "max_gap_us": 51550,
+        "internal": 102607,
+        "psram": 6471612
+      },
+      {
+        "points": 2502,
+        "cells": 2650,
+        "frames": 80,
+        "elapsed_us": 4000073,
+        "draw_us": 28398,
+        "draw95_us": 28588,
+        "upload_us": 4542,
+        "gap95_us": 51136,
+        "max_gap_us": 51962,
+        "internal": 102607,
+        "psram": 6471612
+      },
+      {
+        "points": 2502,
+        "cells": 2650,
+        "frames": 81,
+        "elapsed_us": 4048751,
+        "draw_us": 28390,
+        "draw95_us": 28607,
+        "upload_us": 4538,
+        "gap95_us": 51289,
+        "max_gap_us": 51470,
+        "internal": 102607,
+        "psram": 6470968
+      },
+      {
+        "points": 2502,
+        "cells": 2650,
+        "frames": 81,
+        "elapsed_us": 4049732,
+        "draw_us": 28408,
+        "draw95_us": 28639,
+        "upload_us": 4542,
+        "gap95_us": 51465,
+        "max_gap_us": 51969,
+        "internal": 102607,
+        "psram": 6470968
+      },
+      {
+        "points": 2502,
+        "cells": 2650,
+        "frames": 81,
+        "elapsed_us": 4050116,
+        "draw_us": 28377,
+        "draw95_us": 28572,
+        "upload_us": 4553,
+        "gap95_us": 50935,
+        "max_gap_us": 51490,
+        "internal": 102607,
+        "psram": 6470968
+      },
+      {
+        "points": 2502,
+        "cells": 2650,
+        "frames": 80,
+        "elapsed_us": 4000070,
+        "draw_us": 28387,
+        "draw95_us": 28599,
+        "upload_us": 4556,
+        "gap95_us": 50826,
+        "max_gap_us": 51351,
+        "internal": 102607,
+        "psram": 6470968
+      }
+    ],
+    "screens": [
+      {
+        "file": "crabLive.png",
+        "checksum": "6e697f7e",
+        "phase": 0.776666522,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "differentPixels": 0,
+        "rawSha256": "1b7cb70ee39880746bb97a77f1c4fc21e765d05aab8768225204f98111e61079"
+      },
+      {
+        "file": "crabLive-2.png",
+        "checksum": "84fca233",
+        "phase": 0.797499835,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "differentPixels": 0,
+        "rawSha256": "bce38416a082a9d623471d78efa587833c3b358cf29f1ec6a987bb499b5da7d3"
+      }
+    ],
+    "frames": 484,
+    "elapsed_us": 24198557,
+    "fps": 20.001,
+    "draw_us": 28391.0,
+    "upload_us": 4545.0,
+    "draw95_us": 28639,
+    "gap95_us": 51465,
+    "max_gap_us": 51969,
+    "minInternal": 102607,
+    "minPsram": 6470968
+  },
+  "jellyLive": {
+    "id": "T4",
+    "points": 2502,
+    "cells": 2645,
+    "slots": 12,
+    "keys": 48,
+    "windows": [
+      {
+        "points": 2502,
+        "cells": 2645,
+        "frames": 80,
+        "elapsed_us": 4000583,
+        "draw_us": 31949,
+        "draw95_us": 32276,
+        "upload_us": 4542,
+        "gap95_us": 51164,
+        "max_gap_us": 51620,
+        "internal": 102607,
+        "psram": 6470968
+      },
+      {
+        "points": 2502,
+        "cells": 2645,
+        "frames": 81,
+        "elapsed_us": 4049132,
+        "draw_us": 32005,
+        "draw95_us": 32289,
+        "upload_us": 4543,
+        "gap95_us": 51166,
+        "max_gap_us": 51659,
+        "internal": 102607,
+        "psram": 6470968
+      },
+      {
+        "points": 2502,
+        "cells": 2645,
+        "frames": 81,
+        "elapsed_us": 4049866,
+        "draw_us": 31952,
+        "draw95_us": 32318,
+        "upload_us": 4542,
+        "gap95_us": 51032,
+        "max_gap_us": 51489,
+        "internal": 102607,
+        "psram": 6470968
+      },
+      {
+        "points": 2502,
+        "cells": 2645,
+        "frames": 81,
+        "elapsed_us": 4049428,
+        "draw_us": 31987,
+        "draw95_us": 32309,
+        "upload_us": 4543,
+        "gap95_us": 51129,
+        "max_gap_us": 51818,
+        "internal": 102607,
+        "psram": 6470968
+      },
+      {
+        "points": 2502,
+        "cells": 2645,
+        "frames": 80,
+        "elapsed_us": 4000054,
+        "draw_us": 31951,
+        "draw95_us": 32292,
+        "upload_us": 4549,
+        "gap95_us": 51202,
+        "max_gap_us": 52360,
+        "internal": 102607,
+        "psram": 6470968
+      },
+      {
+        "points": 2502,
+        "cells": 2645,
+        "frames": 81,
+        "elapsed_us": 4049948,
+        "draw_us": 31988,
+        "draw95_us": 32289,
+        "upload_us": 4551,
+        "gap95_us": 50962,
+        "max_gap_us": 51697,
+        "internal": 102607,
+        "psram": 6470968
+      }
+    ],
+    "screens": [
+      {
+        "file": "jellyLive.png",
+        "checksum": "4807e407",
+        "phase": 0.776666522,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "differentPixels": 0,
+        "rawSha256": "0d2bac033300383b7358c73d87ad90734244018907b0460a918aad853d0db9f1"
+      }
+    ],
+    "frames": 484,
+    "elapsed_us": 24199011,
+    "fps": 20.001,
+    "draw_us": 31972.1,
+    "upload_us": 4545.0,
+    "draw95_us": 32318,
+    "gap95_us": 51202,
+    "max_gap_us": 52360,
+    "minInternal": 102607,
+    "minPsram": 6470968
+  }
+}

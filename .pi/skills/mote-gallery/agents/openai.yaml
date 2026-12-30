@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mote Gallery"
+  short_description: "Generate, remesh, rig and preview GLB figures for Mote"
+  default_prompt: "Use $mote-gallery to take this model through the local Mote pipeline and verify the rendered result."

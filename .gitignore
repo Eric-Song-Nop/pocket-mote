@@ -1,4 +1,5 @@
 node_modules/
+.dev.vars
 .pocket-build/
 __pycache__/
 ports/sifli/project/build_*/

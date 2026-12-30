@@ -25,6 +25,73 @@ bun run preview examples/swim.ts --gif
 vertex colors and a moon. [The reef](examples/swim.ts) uses a Three.js
 `SkinnedMesh` with 2,634 vertices and a 3.2-second animation clip.
 
+## Preview a small-screen figure
+
+Run [preview_gallery](tools/preview_gallery) from a local shell. The C renderer
+builds on first use. Only GIF export needs FFmpeg. No server or API key is
+needed for local inputs.
+
+```sh
+bun run preview_gallery examples/pocketjs/sea-duo/crabLive.mote --out .pocket-build/crab --gif
+tools/preview_gallery model.glb --out .pocket-build/still
+tools/preview_gallery model.glb --rig rig.js --out .pocket-build/live
+```
+
+Each run writes a binary scene, an eight-panel PNG and a JSON report with
+the geometry budget, pose checks and motion measurements. Static panels
+show camera angles. Animated panels sample one loop at a fixed angle.
+Use a trusted TypeScript scene to select a native GLB clip. Custom rigs run
+in a separate QuickJS VM. See the [Mote Gallery skill](.pi/skills/mote-gallery/SKILL.md)
+and the [crab and jellyfish experiment](examples/pocketjs/sea-duo/README.md).
+
+## Import an animated GLB
+
+```sh
+export MOTE_GLB=/path/to/character.glb
+bun run preview examples/glb.ts --gif
+MOTE_GLB_CLIP=Walk bun run bake examples/glb.ts --binary
+```
+
+The [viewer](examples/glb.ts) plays the first native clip by default. Set
+`MOTE_GLB_CLIP` to an exact name or a zero-based index to bake a different
+loop. A rig without a clip keeps its initial pose. An unrigged, static model
+uses the four-bone bounce. Set `MOTE_GLB_ANIM=native` to require an embedded
+clip, or use `static`, `turntable` or `bounce` to override playback.
+The Sugarat example uses this same viewer when building its
+PocketJS pack.
+
+In your own scene, add the returned mesh and select its clip explicitly.
+
+```ts
+import { loadGlb } from "./compiler/gltf.ts";
+const { mesh, clip, stats } = await loadGlb("character.glb", { clip: 0 });
+scene.add(mesh);
+if (clip) scene.animations.push(clip);
+console.log(stats.clips, stats.joints, stats.reducedWeights);
+```
+
+Omit the selector for automatic selection or pass `clip: false` to keep the
+rig for your own tracks. Only the selected clip is loaded. The importer
+retains parent motion, inverse bind matrices, rigid attachments and multiple
+skins. It supports translation and quaternion rotation with `LINEAR`, `STEP`
+and `CUBICSPLINE` interpolation. Mote samples 48 poses per loop, so a step can
+blend over one sample interval and the last pose blends back to the first.
+Use in-place loops to avoid a jump when root motion wraps.
+
+Use embedded, uncompressed glTF 2.0 triangle meshes with PNG/JPEG base
+colors. The host bakes textures into vertex colors, interpolates weights at
+new vertices and keeps the strongest two distinct influences per vertex,
+renormalized. Check elbows and fingers in the preview if `reducedWeights`
+is high. Sparse accessors, animated scale and morph animation are unsupported.
+
+Unweighted joints still move their descendants but consume no device slot.
+Identical sampled transforms share a slot. If a rig exceeds the 32-slot
+limit including identity, try `MOTE_GLB_JOINTS=31` or `jointBudget: 31`.
+This **lossy, opt-in** step transfers the least total vertex weight to
+weighted ancestors within the same skin. Independent roots cannot be merged.
+See [host timing instructions](docs/benchmarks.md#time-a-glb-on-the-host)
+for measuring an animation against its rest pose.
+
 ## Write a scene
 
 Save this as `cube.ts` in the repository root and run `bun run preview cube.ts --gif`.
